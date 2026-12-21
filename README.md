@@ -1,76 +1,128 @@
-# Security Policy Assessment on Linux and Windows
-
-An Ethical Hacking mini-project focused on assessing the effectiveness of different security policy configurations across **Ubuntu Linux and Windows 10**. The project examines how progressively stronger security controls influence system security, performance, usability, and administrative complexity.
+# Comparative Security Policy Assessment on Linux and Windows
 
 ## Project Overview
 
-The project involved implementing and evaluating three levels of security configurations:
+This project focuses on analysing and comparing the effectiveness of different security hardening techniques on two operating systems: **Ubuntu Linux and Microsoft Windows 10**.
 
-- **Configuration A – Baseline:** Standard security settings with minimal additional restrictions.
-- **Configuration B – Moderate:** Enhanced security controls designed to improve protection while maintaining usability.
-- **Configuration C – Strict:** Advanced security restrictions aimed at achieving a higher level of system protection.
+The primary objective was to understand how different levels of security configurations influence system protection, operational performance, user convenience, and the complexity of system administration.
 
-Each configuration was evaluated across three major security domains on both operating systems:
+Three security levels were implemented and evaluated:
 
-- **Password and Account Lockout Management**
-- **Firewall Configuration and Network Security**
-- **Access Control and Service Hardening**
+- **Configuration A – Baseline:** Default or minimum security settings.
+- **Configuration B – Moderate:** Additional security controls to strengthen system protection.
+- **Configuration C – Strict:** Advanced security restrictions designed to provide a higher level of protection.
 
-Controlled attack simulations were performed using a Kali Linux virtual machine to assess the effectiveness of each configuration. Additionally, the Lynis security auditing tool was used to measure improvements in the Linux system's security posture.
+The evaluation covered three major security domains on both operating systems:
 
-## Tools and Technologies Used
+1. Password Management and Account Lockout Mechanisms
+2. Network Firewall Configuration
+3. User Access Restrictions and Service Hardening
 
-| Purpose | Tools / Technologies |
+Each configuration was examined using controlled attack simulations performed through a Kali Linux virtual machine. The overall security posture was also assessed using the Lynis security auditing tool.
+
+## Tools and Technologies
+
+| Tool / Technology | Application |
 |---|---|
-| Brute-force Attack Simulation | Hydra |
-| Network and Port Scanning | Nmap |
-| Security Auditing | Lynis |
-| Linux Password and Account Policies | PAM, pam_faillock, pam_pwquality |
-| Linux Firewall Management | UFW |
-| Linux Access Control | AppArmor |
-| Windows Account Security Policies | Local Security Policy (secpol.msc) |
-| Windows Firewall Management | Windows Defender Firewall |
-| Security Event Monitoring | Windows Event Viewer |
+| Hydra | Simulating password-based brute-force attacks |
+| Nmap | Identifying open ports and detecting running network services |
+| Lynis | Auditing system configurations and evaluating security hardening |
+| PAM | Implementing Linux password complexity and account lockout policies |
+| UFW | Managing inbound and outbound network traffic on Ubuntu |
+| AppArmor | Restricting application access to system resources |
+| Local Security Policy (`secpol.msc`) | Configuring Windows password and account lockout settings |
+| Windows Defender Firewall | Controlling and filtering network connections |
+| Event Viewer | Monitoring security-related events and system activities |
 
 ## Laboratory Environment
 
-The project was implemented in an isolated virtual lab environment consisting of:
+The practical implementation and testing were conducted in an isolated virtual environment consisting of the following machines:
 
-- **Attacker Machine:** Kali Linux running in VMware.
-- **Linux Target Machine:** Ubuntu Linux (`ubuntu-target`).
-- **Windows Target Machine:** Windows 10.
+- **Attacker Machine:** Kali Linux running on VMware.
+- **Linux Test System:** Ubuntu virtual machine (`ubuntu-target`).
+- **Windows Test System:** Microsoft Windows 10.
 
-This environment provided a controlled setup for testing security configurations and analysing system behaviour under simulated attack conditions.
+The Kali Linux machine was used to conduct controlled security assessments against both target operating systems.
 
-## Key Findings and Results
+## Implementation and Evaluation Results
 
-- The Linux security hardening index, measured using Lynis, increased from **58 (Baseline) to 60 (Moderate) and 63 (Strict)**, indicating progressive improvements in the system's security configuration.
-- The Moderate configuration (B) successfully resisted the tested brute-force attempts and reduced the exposed network attack surface to one required open port.
-- Configuration B provided a practical balance between improved security and everyday system usability, with minimal operational inconvenience.
-- The Strict configuration (C) introduced additional security restrictions and improved protection but also increased login complexity and administrative workload.
-- Comparative testing demonstrated the importance of implementing multiple security controls to strengthen system protection against common attack techniques.
+The three security configurations were implemented and compared to identify their impact on the overall security of both operating systems.
 
-## Repository Structure
+### 1. Security Improvement
+
+The Lynis hardening index demonstrated a gradual improvement as additional security controls were introduced.
+
+| Configuration | Hardening Index |
+|---|---:|
+| Baseline (A) | 58 |
+| Moderate (B) | 60 |
+| Strict (C) | 63 |
+
+The results indicate that implementing stronger security policies and reducing unnecessary system exposure can improve the overall security posture.
+
+### 2. Effectiveness of Moderate Configuration (B)
+
+The moderate security configuration provided a significant improvement in system protection without introducing major operational difficulties.
+
+- Successfully resisted the tested brute-force attack scenarios.
+- Reduced the number of exposed network ports to one required service port.
+- Strengthened account protection through improved authentication policies.
+- Restricted unnecessary network access through firewall rules.
+- Maintained a reasonable balance between system security and user convenience.
+
+### 3. Impact of Strict Configuration (C)
+
+The strict configuration introduced additional restrictions to provide stronger system protection.
+
+- Applied more restrictive security policies.
+- Reduced unnecessary services and potential attack opportunities.
+- Increased authentication and access control requirements.
+- Introduced additional administrative responsibilities.
+- Resulted in greater login inconvenience compared with the moderate configuration.
+
+## Project Directory Structure
+
+The project files are organized into separate directories to maintain a clear distinction between operating system configurations, testing evidence, and documentation.
 
 ```text
-├── linux/           # Linux security policies, configurations and test evidence
-├── windows/         # Windows security policies, firewall and access control evidence
-├── screenshots/     # Evidence organised by security area and configuration (A/B/C)
-└── report/          # Final project documentation and evaluation report
+Security-Policy-Evaluation/
+│
+├── linux/
+│   ├── PAM configurations
+│   ├── UFW firewall settings
+│   └── AppArmor configurations
+│
+├── windows/
+│   ├── Local Security Policy settings
+│   ├── Windows Firewall configurations
+│   └── Access control evidence
+│
+├── screenshots/
+│   ├── Password and Account Lockout/
+│   ├── Firewall/
+│   └── Access Control and Service Hardening/
+│       └── Configurations A, B and C
+│
+└── report/
+    └── Final Project Report
 ```
 
 ## Project Team
 
-- Ravitheja K L
 - Vikas Sajwan
 - Ankit Bhatkar
+- Ravitheja K L
 
 **Project Guide:** Leela Krishna
 
-## Conclusion
+## Final Conclusion
 
-The project demonstrates how implementing layered security policies can improve the overall security posture of Linux and Windows operating systems. Through controlled testing and comparative analysis, the configurations were evaluated against brute-force attempts, network reconnaissance, and potential privilege escalation risks.
+This project demonstrates how systematic security configuration and layered defence mechanisms can strengthen operating system security against common cyber threats.
 
-The findings indicate that **Moderate Configuration (B)** provides the most suitable balance between security effectiveness and system usability. Meanwhile, **Strict Configuration (C)** offers additional protection and is more appropriate for systems handling sensitive information or operating in high-risk environments.
+The practical assessment showed improvements in protection against password-based attacks, network reconnaissance, and unauthorised access through progressively stricter security configurations.
 
-Overall, the project highlights the importance of systematic security hardening, continuous monitoring, and evaluating the operational impact of security policies before deploying them in real-world environments.
+Among the three configurations, **Moderate Configuration (B) provided the most suitable combination of security, performance, usability, and administrative convenience**. It significantly improved protection while maintaining relatively low operational overhead.
+
+Strict Configuration (C), although more demanding in terms of administration and user authentication, is a more appropriate choice for systems handling sensitive information or operating in high-risk and internet-facing environments.
+
+Overall, the project highlights the importance of selecting security policies according to an organisation's security requirements, operational needs, and acceptable level of risk.
